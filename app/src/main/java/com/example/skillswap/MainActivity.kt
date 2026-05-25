@@ -12,7 +12,7 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             SkillSwapTheme {
-                AppNavigation()
+                AppNavigation(context = applicationContext)
             }
         }
     }

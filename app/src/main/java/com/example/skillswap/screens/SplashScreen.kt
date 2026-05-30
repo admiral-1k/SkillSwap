@@ -9,13 +9,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.example.skillswap.navigation.Routes
-import kotlinx.coroutines.delay
+import com.example.skillswap.state.SkillSwapAppState
 
 @Composable
-fun SplashScreen(navController: NavController) {
+fun SplashScreen(navController: NavController, appState: SkillSwapAppState) {
     LaunchedEffect(Unit) {
-        delay(2500)
-        navController.navigate(Routes.LOGIN) {
+        val restored = appState.restoreSession()
+        val destination = if (restored) {
+            if (appState.isOnboardingComplete()) Routes.DASHBOARD else Routes.ONBOARDING
+        } else {
+            Routes.LOGIN
+        }
+        navController.navigate(destination) {
             popUpTo(Routes.SPLASH) { inclusive = true }
         }
     }

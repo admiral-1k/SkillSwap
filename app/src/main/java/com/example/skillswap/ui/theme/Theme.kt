@@ -8,7 +8,9 @@ import androidx.compose.runtime.Composable
 
 private val LightColorScheme = lightColorScheme(
     primary = SkillSwapOrange,
-    secondary = SkillSwapInk,
+    secondary = SkillSwapNavy,
+    primaryContainer = SkillSwapOrangeSoft,
+    onPrimaryContainer = SkillSwapOrangeDark,
     background = SkillSwapBackground,
     surface = SkillSwapSurface,
     onPrimary = SkillSwapSurface,
@@ -21,8 +23,8 @@ private val LightColorScheme = lightColorScheme(
 private val DarkColorScheme = darkColorScheme(
     primary = SkillSwapOrange,
     secondary = SkillSwapSurface,
-    background = SkillSwapInk,
-    surface = SkillSwapInk,
+    background = SkillSwapDarkBackground,
+    surface = SkillSwapDarkSurface,
     onPrimary = SkillSwapSurface,
     onSecondary = SkillSwapInk,
     onBackground = SkillSwapSurface,

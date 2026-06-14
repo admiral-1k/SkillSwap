@@ -9,9 +9,12 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.School
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material3.Button
@@ -19,6 +22,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -54,14 +58,26 @@ fun LoginScreen(navController: NavController, appState: SkillSwapAppState) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
+        Surface(
+            shape = CircleShape,
+            color = MaterialTheme.colorScheme.primaryContainer
+        ) {
+            Icon(
+                imageVector = Icons.Outlined.School,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                modifier = Modifier.padding(16.dp).size(32.dp)
+            )
+        }
+        Spacer(modifier = Modifier.height(16.dp))
         Text("SkillSwap", style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.ExtraBold)
-        Text("Secure login to continue learning", color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text("Learn something new. Share what you know.", color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(modifier = Modifier.height(32.dp))
 
         OutlinedTextField(value = email, onValueChange = {
             email = it
             if (localError.isNotBlank()) localError = ""
-        }, label = { Text("Email") }, modifier = Modifier.fillMaxWidth())
+        }, label = { Text("Email") }, singleLine = true, shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth())
         Spacer(modifier = Modifier.height(14.dp))
         OutlinedTextField(
             value = password,
@@ -79,6 +95,8 @@ fun LoginScreen(navController: NavController, appState: SkillSwapAppState) {
                     )
                 }
             },
+            singleLine = true,
+            shape = MaterialTheme.shapes.medium,
             modifier = Modifier.fillMaxWidth()
         )
 
